@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+- Keep passcode validation in TanStack server functions and persist only server-verified unlocks in an encrypted session, so locked pages cannot be opened by changing browser state.
