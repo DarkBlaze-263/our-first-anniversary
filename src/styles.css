@@ -70,6 +70,15 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-scene-page: var(--scene-page);
+  --color-scene-ink: var(--scene-ink);
+  --color-scene-surface: var(--scene-surface);
+  --color-scene-accent: var(--scene-accent);
+  --color-scene-accent-foreground: var(--scene-accent-foreground);
+  --color-scene-secondary: var(--scene-secondary);
+  --color-scene-line: var(--scene-line);
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "DM Sans", sans-serif;
 }
 
 :root {
@@ -144,6 +153,1089 @@
   --sidebar-ring: oklch(0.551 0.027 264.364);
 }
 
+:root {
+  --scene-page: oklch(0.975 0.026 88);
+  --scene-ink: oklch(0.24 0.045 156);
+  --scene-surface: oklch(0.995 0.008 88);
+  --scene-accent: oklch(0.48 0.14 151);
+  --scene-accent-foreground: oklch(0.99 0.01 90);
+  --scene-secondary: oklch(0.82 0.12 45);
+  --scene-line: oklch(0.76 0.045 120);
+  --pet-fur: oklch(0.69 0.15 46);
+  --pet-ear: oklch(0.76 0.12 47);
+  --pet-ear-inner: oklch(0.86 0.1 12);
+  --pet-belly: oklch(0.94 0.035 86);
+  --pet-patch: oklch(0.93 0.035 86);
+  --pet-cheek: oklch(0.78 0.12 15);
+  --pet-eye: oklch(0.23 0.035 45);
+  --pet-nose: oklch(0.49 0.17 12);
+  --pet-ink: oklch(0.35 0.08 34);
+  --pet-shadow: oklch(0.35 0.08 34 / 16%);
+}
+
+.anniversary-shell[data-area="sunil"][data-palette="meadow"] {
+  --scene-page: oklch(0.963 0.043 123);
+  --scene-ink: oklch(0.25 0.075 148);
+  --scene-surface: oklch(0.99 0.025 100);
+  --scene-accent: oklch(0.46 0.15 151);
+  --scene-accent-foreground: oklch(0.99 0.01 90);
+  --scene-secondary: oklch(0.72 0.15 51);
+  --scene-line: oklch(0.76 0.075 123);
+  --pet-fur: oklch(0.62 0.13 72);
+  --pet-ear: oklch(0.74 0.12 74);
+  --pet-ear-inner: oklch(0.85 0.1 12);
+  --pet-patch: oklch(0.94 0.025 96);
+}
+
+.anniversary-shell[data-area="sunil"][data-palette="sky"] {
+  --scene-page: oklch(0.95 0.035 225);
+  --scene-ink: oklch(0.25 0.065 232);
+  --scene-surface: oklch(0.99 0.018 212);
+  --scene-accent: oklch(0.48 0.12 224);
+  --scene-accent-foreground: oklch(0.99 0.01 90);
+  --scene-secondary: oklch(0.73 0.14 75);
+  --scene-line: oklch(0.77 0.065 218);
+  --pet-fur: oklch(0.73 0.1 65);
+  --pet-ear: oklch(0.79 0.09 68);
+  --pet-patch: oklch(0.95 0.025 211);
+}
+
+.anniversary-shell[data-area="dimple"][data-palette="blossom"] {
+  --scene-page: oklch(0.96 0.045 25);
+  --scene-ink: oklch(0.29 0.075 13);
+  --scene-surface: oklch(0.995 0.018 35);
+  --scene-accent: oklch(0.56 0.18 20);
+  --scene-accent-foreground: oklch(0.99 0.01 90);
+  --scene-secondary: oklch(0.74 0.14 75);
+  --scene-line: oklch(0.79 0.09 25);
+  --pet-fur: oklch(0.79 0.1 65);
+  --pet-ear: oklch(0.84 0.09 50);
+  --pet-patch: oklch(0.96 0.02 33);
+}
+
+.anniversary-shell[data-area="dimple"][data-palette="mint"] {
+  --scene-page: oklch(0.955 0.045 164);
+  --scene-ink: oklch(0.27 0.075 166);
+  --scene-surface: oklch(0.99 0.02 157);
+  --scene-accent: oklch(0.47 0.13 165);
+  --scene-accent-foreground: oklch(0.99 0.01 90);
+  --scene-secondary: oklch(0.76 0.14 84);
+  --scene-line: oklch(0.77 0.07 159);
+  --pet-fur: oklch(0.68 0.12 71);
+  --pet-ear: oklch(0.77 0.1 68);
+  --pet-patch: oklch(0.94 0.025 145);
+}
+
+.anniversary-shell[data-area="us"][data-palette="citrus"] {
+  --scene-page: oklch(0.96 0.06 100);
+  --scene-ink: oklch(0.27 0.08 70);
+  --scene-surface: oklch(0.995 0.025 93);
+  --scene-accent: oklch(0.57 0.16 47);
+  --scene-accent-foreground: oklch(0.99 0.01 90);
+  --scene-secondary: oklch(0.64 0.13 178);
+  --scene-line: oklch(0.8 0.09 90);
+  --pet-fur: oklch(0.82 0.12 75);
+  --pet-ear: oklch(0.84 0.1 58);
+  --pet-patch: oklch(0.97 0.025 94);
+}
+
+.anniversary-shell[data-area="us"][data-palette="tide"] {
+  --scene-page: oklch(0.95 0.045 202);
+  --scene-ink: oklch(0.25 0.065 203);
+  --scene-surface: oklch(0.99 0.02 191);
+  --scene-accent: oklch(0.48 0.13 190);
+  --scene-accent-foreground: oklch(0.99 0.01 90);
+  --scene-secondary: oklch(0.68 0.15 32);
+  --scene-line: oklch(0.77 0.075 199);
+  --pet-fur: oklch(0.81 0.09 77);
+  --pet-ear: oklch(0.85 0.08 54);
+  --pet-patch: oklch(0.96 0.025 202);
+}
+
+.anniversary-home {
+  --scene-page: oklch(0.968 0.034 86);
+  --scene-ink: oklch(0.24 0.05 144);
+  --scene-surface: oklch(0.995 0.012 90);
+  --scene-accent: oklch(0.47 0.14 151);
+  --scene-accent-foreground: oklch(0.99 0.01 90);
+  --scene-secondary: oklch(0.68 0.15 35);
+  --scene-line: oklch(0.79 0.07 108);
+}
+
+.anniversary-home,
+.anniversary-shell {
+  min-height: 100svh;
+  background-color: var(--scene-page);
+  color: var(--scene-ink);
+}
+
+.anniversary-home {
+  position: relative;
+  overflow: hidden;
+}
+
+.home-wrap,
+.scene-wrap {
+  position: relative;
+  z-index: 1;
+  width: min(1120px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.home-wrap {
+  padding-block: 34px 72px;
+}
+
+.home-topline,
+.scene-topbar,
+.scene-controls,
+.palette-switch,
+.access-entry,
+.section-links,
+.pet-game-actions,
+.heart-actions {
+  display: flex;
+  align-items: center;
+}
+
+.home-topline,
+.scene-topbar {
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.home-mark,
+.scene-back {
+  color: var(--scene-ink);
+}
+
+.home-mark {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 230px;
+  align-items: center;
+  gap: 40px;
+  padding-block: clamp(32px, 7vh, 68px) 34px;
+}
+
+.home-title,
+.scene-heading h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 0.98;
+}
+
+.home-title {
+  max-width: 760px;
+  font-size: clamp(44px, 6vw, 76px);
+}
+
+.home-intro,
+.scene-lede {
+  max-width: 620px;
+  margin: 18px 0 0;
+  color: color-mix(in oklab, var(--scene-ink) 76%, transparent);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.home-pets {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-items: center;
+  justify-items: center;
+  gap: 0;
+  transform: rotate(4deg);
+}
+
+.home-pets .pet-art:first-child {
+  grid-column: 1 / -1;
+  width: 138px;
+  margin-bottom: -25px;
+}
+
+.home-pets .pet-art:not(:first-child) {
+  width: 100px;
+}
+
+.home-door-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.door-card {
+  min-width: 0;
+  padding: 22px 20px 17px;
+  border: 1px solid var(--scene-line);
+  border-radius: 7px;
+  background: var(--scene-surface);
+  box-shadow: 0 8px 18px color-mix(in oklab, var(--scene-ink) 7%, transparent);
+}
+
+.door-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.door-card .pet-art {
+  flex: 0 0 54px;
+  width: 54px;
+  height: 54px;
+}
+
+.door-card h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.door-card p {
+  margin: 0;
+  color: color-mix(in oklab, var(--scene-ink) 75%, transparent);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.door-card .access-form {
+  margin-top: 20px;
+}
+
+.door-card .access-label {
+  font-size: 12px;
+}
+
+.door-card .access-entry {
+  gap: 8px;
+}
+
+.door-card .access-input {
+  min-width: 0;
+  height: 42px;
+  letter-spacing: 0.18em;
+}
+
+.door-card .scene-primary-button {
+  height: 42px;
+  padding-inline: 14px;
+}
+
+.scene-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: radial-gradient(color-mix(in oklab, var(--scene-ink) 18%, transparent) 0.7px, transparent 0.7px);
+  background-size: 13px 13px;
+  mask-image: linear-gradient(to bottom, black, transparent 75%);
+}
+
+.scene-wrap {
+  padding-block: 22px 84px;
+}
+
+.scene-controls {
+  gap: 10px;
+}
+
+.palette-switch {
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--scene-line);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--scene-surface) 86%, transparent);
+}
+
+.palette-choice {
+  min-height: 34px;
+  padding-inline: 10px;
+  border-radius: 999px;
+  color: var(--scene-ink);
+  font-size: 12px;
+}
+
+.palette-choice[aria-pressed="true"] {
+  background: var(--scene-accent);
+  color: var(--scene-accent-foreground);
+}
+
+.palette-dot {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 9px;
+  border-radius: 50%;
+  background: var(--scene-secondary);
+}
+
+.palette-choice[aria-pressed="true"] .palette-dot {
+  background: var(--scene-accent-foreground);
+}
+
+.sound-switch {
+  border: 1px solid var(--scene-line);
+  color: var(--scene-ink);
+}
+
+.scene-heading {
+  max-width: 800px;
+  margin: clamp(48px, 9vh, 100px) 0 38px;
+}
+
+.scene-eyebrow,
+.home-kicker,
+.content-eyebrow {
+  margin: 0 0 11px;
+  color: var(--scene-accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.scene-heading h1 {
+  font-size: clamp(40px, 6vw, 70px);
+}
+
+.scene-content {
+  display: grid;
+  gap: 24px;
+}
+
+.scene-lede {
+  margin-top: 0;
+}
+
+.scene-copy-block {
+  max-width: 760px;
+  padding: 22px 24px;
+  border-left: 3px solid var(--scene-secondary);
+  background: color-mix(in oklab, var(--scene-surface) 72%, transparent);
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.5;
+}
+
+.scene-primary-button {
+  background: var(--scene-accent);
+  color: var(--scene-accent-foreground);
+}
+
+.scene-primary-button:hover {
+  background: color-mix(in oklab, var(--scene-accent) 85%, var(--scene-ink));
+}
+
+.scene-outline-button {
+  border-color: var(--scene-line);
+  color: var(--scene-ink);
+}
+
+.section-links {
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.access-card {
+  width: min(100%, 520px);
+  margin-inline: auto;
+  padding: 26px;
+  border: 1px solid var(--scene-line);
+  border-radius: 8px;
+  background: var(--scene-surface);
+  box-shadow: 0 12px 32px color-mix(in oklab, var(--scene-ink) 8%, transparent);
+}
+
+.access-card .access-form {
+  margin-top: 0;
+}
+
+.access-pet {
+  display: block;
+  width: 114px;
+  height: 114px;
+  margin: 0 auto 13px;
+}
+
+.access-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 9px;
+  color: var(--scene-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.access-label svg {
+  width: 16px;
+  height: 16px;
+}
+
+.access-entry {
+  gap: 10px;
+}
+
+.access-input {
+  height: 48px;
+  border-color: var(--scene-line);
+  background: var(--scene-surface);
+  color: var(--scene-ink);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.28em;
+  text-align: center;
+}
+
+.access-message {
+  min-height: 20px;
+  margin: 8px 0 0;
+  color: color-mix(in oklab, var(--scene-ink) 75%, transparent);
+  font-size: 12px;
+}
+
+.access-form-compact .access-entry {
+  gap: 8px;
+}
+
+.scene-hero-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.9fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 68px);
+}
+
+.profile-art-wrap {
+  display: grid;
+  min-height: 310px;
+  place-items: center;
+  border: 1px solid var(--scene-line);
+  border-radius: 7px;
+  background: color-mix(in oklab, var(--scene-surface) 78%, transparent);
+}
+
+.profile-art-wrap .pet-art {
+  width: min(72%, 250px);
+  filter: drop-shadow(0 10px 0 color-mix(in oklab, var(--scene-ink) 7%, transparent));
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.polaroid-frame {
+  align-self: start;
+  padding: 11px 11px 18px;
+  border: 1px solid color-mix(in oklab, var(--scene-ink) 12%, transparent);
+  background: var(--scene-surface);
+  box-shadow: 0 10px 19px color-mix(in oklab, var(--scene-ink) 11%, transparent);
+  transform: rotate(var(--frame-angle, -2deg));
+}
+
+.polaroid-frame:nth-child(even) {
+  --frame-angle: 2deg;
+}
+
+.photo-placeholder {
+  display: grid;
+  aspect-ratio: 4 / 3;
+  place-items: center;
+  border: 1px dashed var(--scene-line);
+  background: color-mix(in oklab, var(--scene-page) 70%, var(--scene-surface));
+  color: color-mix(in oklab, var(--scene-ink) 60%, transparent);
+  text-align: center;
+}
+
+.photo-placeholder .pet-art {
+  width: 68px;
+  height: 68px;
+  opacity: 0.85;
+}
+
+.photo-caption {
+  margin: 13px 2px 0;
+  color: var(--scene-ink);
+  font-family: var(--font-display);
+  font-size: 19px;
+  line-height: 1.35;
+}
+
+.countdown-panel {
+  max-width: 710px;
+  padding: 25px;
+  border: 1px solid var(--scene-line);
+  border-radius: 8px;
+  background: var(--scene-surface);
+}
+
+.countdown-caption {
+  margin: 0 0 18px;
+  color: color-mix(in oklab, var(--scene-ink) 78%, transparent);
+  font-size: 13px;
+}
+
+.countdown-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.countdown-unit {
+  display: grid;
+  min-width: 0;
+  min-height: 82px;
+  align-content: center;
+  justify-items: center;
+  border: 1px solid var(--scene-line);
+  border-radius: 6px;
+  background: color-mix(in oklab, var(--scene-page) 55%, var(--scene-surface));
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-value {
+  font-family: var(--font-display);
+  font-size: 31px;
+  line-height: 1;
+}
+
+.countdown-label {
+  margin-top: 8px;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.heart-board {
+  display: grid;
+  grid-template-columns: 1fr minmax(115px, 180px) 1fr;
+  align-items: center;
+  gap: 20px;
+}
+
+.heart-person {
+  padding: 18px;
+  border: 1px solid var(--scene-line);
+  border-radius: 7px;
+  background: var(--scene-surface);
+  text-align: center;
+}
+
+.heart-person h3 {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: 22px;
+}
+
+.shared-heart {
+  width: 100%;
+  overflow: visible;
+  color: var(--scene-secondary);
+  filter: drop-shadow(0 8px 9px color-mix(in oklab, var(--scene-accent) 18%, transparent));
+  animation: heart-beat 1.5s ease-in-out infinite;
+}
+
+.shared-heart.is-full {
+  color: var(--scene-accent);
+}
+
+.heart-actions {
+  justify-content: center;
+  gap: 8px;
+}
+
+.common-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.common-note {
+  min-height: 110px;
+  padding: 17px;
+  border-top: 3px solid var(--scene-secondary);
+  background: color-mix(in oklab, var(--scene-surface) 82%, transparent);
+  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.timeline-list {
+  position: relative;
+  display: grid;
+  gap: 0;
+  max-width: 760px;
+  margin: 0;
+  padding: 0 0 0 35px;
+  list-style: none;
+}
+
+.timeline-list::before {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 10px;
+  width: 2px;
+  background: var(--scene-line);
+  content: "";
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(100px, 0.4fr) minmax(0, 1fr);
+  gap: 20px;
+  padding: 0 0 27px;
+}
+
+.timeline-item::before {
+  position: absolute;
+  top: 6px;
+  left: -30px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--scene-page);
+  border-radius: 50%;
+  background: var(--scene-accent);
+  box-shadow: 0 0 0 1px var(--scene-accent);
+  content: "";
+}
+
+.timeline-date {
+  color: var(--scene-accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.timeline-story {
+  padding: 16px;
+  border: 1px solid var(--scene-line);
+  border-radius: 7px;
+  background: var(--scene-surface);
+}
+
+.timeline-story h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+}
+
+.timeline-story p {
+  margin: 9px 0 0;
+  color: color-mix(in oklab, var(--scene-ink) 78%, transparent);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.pet-game {
+  max-width: 850px;
+  padding: 24px;
+  border: 1px solid var(--scene-line);
+  border-radius: 8px;
+  background: var(--scene-surface);
+}
+
+.pet-game-main {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.75fr) minmax(0, 1.25fr);
+  align-items: center;
+  gap: 30px;
+}
+
+.hamster-home {
+  display: grid;
+  min-height: 230px;
+  place-items: center;
+  border-radius: 6px;
+  background: color-mix(in oklab, var(--scene-page) 78%, var(--scene-surface));
+}
+
+.hamster-home .pet-art {
+  width: min(70%, 180px);
+}
+
+.hamster-home.is-cheering .pet-art {
+  animation: pet-hop 460ms ease-in-out;
+}
+
+.pet-game-copy h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 29px;
+}
+
+.pet-game-copy p {
+  margin: 9px 0 17px;
+  color: color-mix(in oklab, var(--scene-ink) 78%, transparent);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.pet-bond-track {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--scene-line) 55%, var(--scene-surface));
+}
+
+.pet-bond-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--scene-accent);
+  transition: width 250ms ease;
+}
+
+.pet-game-actions {
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 19px;
+}
+
+.pet-skin-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 22px;
+}
+
+.pet-skin-button[aria-pressed="true"] {
+  outline: 2px solid var(--scene-accent);
+  outline-offset: 2px;
+}
+
+.celebration-note {
+  max-width: 720px;
+  padding: 26px;
+  border: 1px solid var(--scene-line);
+  border-radius: 8px;
+  background: var(--scene-surface);
+  font-family: var(--font-display);
+  font-size: 25px;
+  line-height: 1.5;
+}
+
+.celebration-sprinkles {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+  color: var(--scene-secondary);
+  font-family: var(--font-sans);
+  font-size: 22px;
+}
+
+.page-footer {
+  margin-top: 38px;
+  padding-top: 18px;
+  border-top: 1px solid var(--scene-line);
+  color: color-mix(in oklab, var(--scene-ink) 67%, transparent);
+  font-size: 12px;
+}
+
+.pet-art {
+  overflow: visible;
+  color: var(--pet-ink);
+}
+
+.pet-shadow {
+  fill: var(--pet-shadow);
+}
+
+.pet-body,
+.pet-ear {
+  fill: var(--pet-fur);
+  stroke: color-mix(in oklab, var(--pet-ink) 18%, transparent);
+  stroke-width: 1.5;
+}
+
+.pet-ear-inner,
+.pet-cheek {
+  fill: var(--pet-ear-inner);
+}
+
+.pet-belly,
+.pet-patch {
+  fill: var(--pet-patch);
+}
+
+.pet-eye,
+.pet-nose {
+  fill: var(--pet-eye);
+}
+
+.pet-nose {
+  fill: var(--pet-nose);
+}
+
+.pet-smile,
+.pet-whiskers {
+  fill: none;
+  stroke: var(--pet-ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.pet-sparkle {
+  fill: var(--scene-secondary);
+}
+
+.pet-cursor {
+  position: fixed;
+  z-index: 10;
+  display: none;
+  width: 42px;
+  height: 42px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-15%, -20%) rotate(-9deg);
+  transition: opacity 120ms ease;
+}
+
+.pet-cursor .pet-art {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 3px 3px color-mix(in oklab, var(--scene-ink) 19%, transparent));
+}
+
+.pet-cursor.is-visible {
+  opacity: 1;
+}
+
+.pet-cursor.is-bopping {
+  animation: cursor-boop 350ms ease-out;
+}
+
+.cursor-twinkle {
+  position: absolute;
+  top: -4px;
+  right: -7px;
+  color: var(--scene-secondary);
+  font-size: 15px;
+}
+
+@keyframes cursor-boop {
+  0% { transform: translate(-15%, -20%) rotate(-9deg) scale(1); }
+  45% { transform: translate(-15%, -20%) rotate(9deg) scale(1.3); }
+  100% { transform: translate(-15%, -20%) rotate(-9deg) scale(1); }
+}
+
+@keyframes heart-beat {
+  0%, 100% { transform: scale(1); }
+  12% { transform: scale(1.07); }
+  24% { transform: scale(1); }
+  37% { transform: scale(1.04); }
+}
+
+@keyframes pet-hop {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  45% { transform: translateY(-17px) rotate(-5deg); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .anniversary-shell {
+    cursor: none;
+  }
+
+  .anniversary-shell a,
+  .anniversary-shell button,
+  .anniversary-shell input {
+    cursor: none;
+  }
+
+  .pet-cursor {
+    display: block;
+  }
+}
+
+@media (max-width: 800px) {
+  .home-hero {
+    grid-template-columns: minmax(0, 1fr) 150px;
+    gap: 20px;
+  }
+
+  .home-door-grid {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+  }
+
+  .door-card {
+    padding: 18px;
+  }
+
+  .scene-hero-row,
+  .pet-game-main {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-art-wrap {
+    min-height: 240px;
+  }
+
+  .photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .common-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .home-wrap,
+  .scene-wrap {
+    width: min(100% - 28px, 1120px);
+  }
+
+  .home-wrap {
+    padding-top: 20px;
+  }
+
+  .home-hero {
+    grid-template-columns: 1fr;
+    padding-block: 38px 26px;
+  }
+
+  .home-pets {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-items: center;
+    max-width: 280px;
+    margin-inline: auto;
+    transform: none;
+  }
+
+  .home-pets .pet-art:first-child,
+  .home-pets .pet-art:not(:first-child) {
+    grid-column: auto;
+    width: min(100%, 88px);
+    margin: 0;
+  }
+
+  .home-title {
+    font-size: 48px;
+  }
+
+  .home-topline,
+  .scene-topbar {
+    align-items: flex-start;
+  }
+
+  .scene-controls {
+    gap: 5px;
+  }
+
+  .palette-switch {
+    gap: 1px;
+  }
+
+  .palette-choice {
+    min-height: 32px;
+    padding-inline: 7px;
+    font-size: 10px;
+  }
+
+  .sound-switch {
+    width: 34px;
+    height: 34px;
+  }
+
+  .scene-heading {
+    margin-top: 48px;
+  }
+
+  .scene-heading h1 {
+    font-size: 46px;
+  }
+
+  .scene-copy-block {
+    padding: 17px;
+    font-size: 21px;
+  }
+
+  .photo-grid {
+    grid-template-columns: 1fr;
+    max-width: 430px;
+  }
+
+  .polaroid-frame {
+    width: min(100%, 390px);
+    justify-self: center;
+  }
+
+  .heart-board {
+    grid-template-columns: 1fr;
+  }
+
+  .shared-heart {
+    width: 108px;
+    justify-self: center;
+  }
+
+  .timeline-item {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .countdown-panel,
+  .pet-game,
+  .access-card {
+    padding: 17px;
+  }
+
+  .countdown-row {
+    gap: 5px;
+  }
+
+  .countdown-unit {
+    min-height: 70px;
+  }
+
+  .countdown-value {
+    font-size: 25px;
+  }
+
+  .countdown-label {
+    font-size: 8px;
+  }
+
+  .access-entry {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .door-card .access-entry {
+    flex-direction: row;
+  }
+
+  .door-card .access-entry .scene-primary-button {
+    padding-inline: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .pet-cursor {
+    display: none !important;
+  }
+}
+
 @layer base {
   * {
     border-color: var(--color-border);
@@ -152,5 +1244,6 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
   }
 }

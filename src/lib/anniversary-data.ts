@@ -6,7 +6,7 @@ export type GateId =
   | "sunil-voice"
   | "dimple-photos";
 
-export type AnniversaryPageId = GateId;
+export type AnniversaryPageId = GateId | "dimple-hamster";
 
 export type AnniversaryPagePayload = {
   title: string;
@@ -48,4 +48,8 @@ export function isGateId(value: unknown): value is GateId {
 
 export function isMainGateId(value: GateId): value is MainGateId {
   return value === "sunil" || value === "dimple" || value === "us";
+}
+
+export function isAnniversaryPageId(value: unknown): value is AnniversaryPageId {
+  return isGateId(value) || value === "dimple-hamster";
 }
