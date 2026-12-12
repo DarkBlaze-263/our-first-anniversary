@@ -158,7 +158,8 @@ export async function getGatePageOnServer(page: AnniversaryPageId) {
   const parent = getParentGate(page);
   const parentUnlocked = parent === null || unlocked.includes(parent);
   const released = page !== "sunil-voice" || isAnniversaryMoment(Date.now());
-  const allowed = parentUnlocked && released && unlocked.includes(page);
+  const gamePageOpen = page === "dimple-hamster" && parentUnlocked;
+  const allowed = parentUnlocked && released && (unlocked.includes(page) || gamePageOpen);
 
   return {
     allowed,

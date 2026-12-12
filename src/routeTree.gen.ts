@@ -10,33 +10,178 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DimpleRouteImport } from './routes/dimple'
+import { Route as SunilRouteImport } from './routes/sunil'
+import { Route as UsRouteImport } from './routes/us'
+import { Route as DimpleIndexRouteImport } from './routes/dimple.index'
+import { Route as DimpleHamsterRouteImport } from './routes/dimple.hamster'
+import { Route as DimplePhotosRouteImport } from './routes/dimple.photos'
+import { Route as SunilIndexRouteImport } from './routes/sunil.index'
+import { Route as SunilMemoriesRouteImport } from './routes/sunil.memories'
+import { Route as SunilVoiceRouteImport } from './routes/sunil.voice'
+import { Route as UsIndexRouteImport } from './routes/us.index'
+import { Route as UsGalleryRouteImport } from './routes/us.gallery'
+import { Route as UsTimelineRouteImport } from './routes/us.timeline'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DimpleRoute = DimpleRouteImport.update({
+  id: '/dimple',
+  path: '/dimple',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SunilRoute = SunilRouteImport.update({
+  id: '/sunil',
+  path: '/sunil',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UsRoute = UsRouteImport.update({
+  id: '/us',
+  path: '/us',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DimpleIndexRoute = DimpleIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DimpleRoute,
+} as any)
+const DimpleHamsterRoute = DimpleHamsterRouteImport.update({
+  id: '/hamster',
+  path: '/hamster',
+  getParentRoute: () => DimpleRoute,
+} as any)
+const DimplePhotosRoute = DimplePhotosRouteImport.update({
+  id: '/photos',
+  path: '/photos',
+  getParentRoute: () => DimpleRoute,
+} as any)
+const SunilIndexRoute = SunilIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SunilRoute,
+} as any)
+const SunilMemoriesRoute = SunilMemoriesRouteImport.update({
+  id: '/memories',
+  path: '/memories',
+  getParentRoute: () => SunilRoute,
+} as any)
+const SunilVoiceRoute = SunilVoiceRouteImport.update({
+  id: '/voice',
+  path: '/voice',
+  getParentRoute: () => SunilRoute,
+} as any)
+const UsIndexRoute = UsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => UsRoute,
+} as any)
+const UsGalleryRoute = UsGalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
+  getParentRoute: () => UsRoute,
+} as any)
+const UsTimelineRoute = UsTimelineRouteImport.update({
+  id: '/timeline',
+  path: '/timeline',
+  getParentRoute: () => UsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/dimple': typeof DimpleRouteWithChildren
+  '/sunil': typeof SunilRouteWithChildren
+  '/us': typeof UsRouteWithChildren
+  '/dimple/hamster': typeof DimpleHamsterRoute
+  '/dimple/photos': typeof DimplePhotosRoute
+  '/sunil/memories': typeof SunilMemoriesRoute
+  '/sunil/voice': typeof SunilVoiceRoute
+  '/us/gallery': typeof UsGalleryRoute
+  '/us/timeline': typeof UsTimelineRoute
+  '/dimple/': typeof DimpleIndexRoute
+  '/sunil/': typeof SunilIndexRoute
+  '/us/': typeof UsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/dimple/hamster': typeof DimpleHamsterRoute
+  '/dimple/photos': typeof DimplePhotosRoute
+  '/sunil/memories': typeof SunilMemoriesRoute
+  '/sunil/voice': typeof SunilVoiceRoute
+  '/us/gallery': typeof UsGalleryRoute
+  '/us/timeline': typeof UsTimelineRoute
+  '/dimple': typeof DimpleIndexRoute
+  '/sunil': typeof SunilIndexRoute
+  '/us': typeof UsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/dimple': typeof DimpleRouteWithChildren
+  '/sunil': typeof SunilRouteWithChildren
+  '/us': typeof UsRouteWithChildren
+  '/dimple/hamster': typeof DimpleHamsterRoute
+  '/dimple/photos': typeof DimplePhotosRoute
+  '/sunil/memories': typeof SunilMemoriesRoute
+  '/sunil/voice': typeof SunilVoiceRoute
+  '/us/gallery': typeof UsGalleryRoute
+  '/us/timeline': typeof UsTimelineRoute
+  '/dimple/': typeof DimpleIndexRoute
+  '/sunil/': typeof SunilIndexRoute
+  '/us/': typeof UsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/dimple'
+    | '/sunil'
+    | '/us'
+    | '/dimple/hamster'
+    | '/dimple/photos'
+    | '/sunil/memories'
+    | '/sunil/voice'
+    | '/us/gallery'
+    | '/us/timeline'
+    | '/dimple/'
+    | '/sunil/'
+    | '/us/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/dimple/hamster'
+    | '/dimple/photos'
+    | '/sunil/memories'
+    | '/sunil/voice'
+    | '/us/gallery'
+    | '/us/timeline'
+    | '/dimple'
+    | '/sunil'
+    | '/us'
+  id:
+    | '__root__'
+    | '/'
+    | '/dimple'
+    | '/sunil'
+    | '/us'
+    | '/dimple/hamster'
+    | '/dimple/photos'
+    | '/sunil/memories'
+    | '/sunil/voice'
+    | '/us/gallery'
+    | '/us/timeline'
+    | '/dimple/'
+    | '/sunil/'
+    | '/us/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DimpleRoute: typeof DimpleRouteWithChildren
+  SunilRoute: typeof SunilRouteWithChildren
+  UsRoute: typeof UsRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +193,141 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dimple': {
+      id: '/dimple'
+      path: '/dimple'
+      fullPath: '/dimple'
+      preLoaderRoute: typeof DimpleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sunil': {
+      id: '/sunil'
+      path: '/sunil'
+      fullPath: '/sunil'
+      preLoaderRoute: typeof SunilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/us': {
+      id: '/us'
+      path: '/us'
+      fullPath: '/us'
+      preLoaderRoute: typeof UsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dimple/': {
+      id: '/dimple/'
+      path: '/'
+      fullPath: '/dimple/'
+      preLoaderRoute: typeof DimpleIndexRouteImport
+      parentRoute: typeof DimpleRoute
+    }
+    '/dimple/hamster': {
+      id: '/dimple/hamster'
+      path: '/hamster'
+      fullPath: '/dimple/hamster'
+      preLoaderRoute: typeof DimpleHamsterRouteImport
+      parentRoute: typeof DimpleRoute
+    }
+    '/dimple/photos': {
+      id: '/dimple/photos'
+      path: '/photos'
+      fullPath: '/dimple/photos'
+      preLoaderRoute: typeof DimplePhotosRouteImport
+      parentRoute: typeof DimpleRoute
+    }
+    '/sunil/': {
+      id: '/sunil/'
+      path: '/'
+      fullPath: '/sunil/'
+      preLoaderRoute: typeof SunilIndexRouteImport
+      parentRoute: typeof SunilRoute
+    }
+    '/sunil/memories': {
+      id: '/sunil/memories'
+      path: '/memories'
+      fullPath: '/sunil/memories'
+      preLoaderRoute: typeof SunilMemoriesRouteImport
+      parentRoute: typeof SunilRoute
+    }
+    '/sunil/voice': {
+      id: '/sunil/voice'
+      path: '/voice'
+      fullPath: '/sunil/voice'
+      preLoaderRoute: typeof SunilVoiceRouteImport
+      parentRoute: typeof SunilRoute
+    }
+    '/us/': {
+      id: '/us/'
+      path: '/'
+      fullPath: '/us/'
+      preLoaderRoute: typeof UsIndexRouteImport
+      parentRoute: typeof UsRoute
+    }
+    '/us/gallery': {
+      id: '/us/gallery'
+      path: '/gallery'
+      fullPath: '/us/gallery'
+      preLoaderRoute: typeof UsGalleryRouteImport
+      parentRoute: typeof UsRoute
+    }
+    '/us/timeline': {
+      id: '/us/timeline'
+      path: '/timeline'
+      fullPath: '/us/timeline'
+      preLoaderRoute: typeof UsTimelineRouteImport
+      parentRoute: typeof UsRoute
+    }
   }
 }
 
+interface DimpleRouteChildren {
+  DimpleHamsterRoute: typeof DimpleHamsterRoute
+  DimplePhotosRoute: typeof DimplePhotosRoute
+  DimpleIndexRoute: typeof DimpleIndexRoute
+}
+
+const DimpleRouteChildren: DimpleRouteChildren = {
+  DimpleHamsterRoute: DimpleHamsterRoute,
+  DimplePhotosRoute: DimplePhotosRoute,
+  DimpleIndexRoute: DimpleIndexRoute,
+}
+
+const DimpleRouteWithChildren =
+  DimpleRoute._addFileChildren(DimpleRouteChildren)
+
+interface SunilRouteChildren {
+  SunilMemoriesRoute: typeof SunilMemoriesRoute
+  SunilVoiceRoute: typeof SunilVoiceRoute
+  SunilIndexRoute: typeof SunilIndexRoute
+}
+
+const SunilRouteChildren: SunilRouteChildren = {
+  SunilMemoriesRoute: SunilMemoriesRoute,
+  SunilVoiceRoute: SunilVoiceRoute,
+  SunilIndexRoute: SunilIndexRoute,
+}
+
+const SunilRouteWithChildren = SunilRoute._addFileChildren(SunilRouteChildren)
+
+interface UsRouteChildren {
+  UsGalleryRoute: typeof UsGalleryRoute
+  UsTimelineRoute: typeof UsTimelineRoute
+  UsIndexRoute: typeof UsIndexRoute
+}
+
+const UsRouteChildren: UsRouteChildren = {
+  UsGalleryRoute: UsGalleryRoute,
+  UsTimelineRoute: UsTimelineRoute,
+  UsIndexRoute: UsIndexRoute,
+}
+
+const UsRouteWithChildren = UsRoute._addFileChildren(UsRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DimpleRoute: DimpleRouteWithChildren,
+  SunilRoute: SunilRouteWithChildren,
+  UsRoute: UsRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

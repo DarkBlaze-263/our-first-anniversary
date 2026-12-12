@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Heart, LockKeyhole, Sparkles } from "lucide-react";
 
@@ -27,7 +26,7 @@ type LockedPageProps = {
 };
 
 function LockScreen({ page, result }: LockedPageProps) {
-  const [title, setTitle] = useState(lockedPageText[page]?.heading ?? "A little locked page");
+  const title = result.allowed && result.payload ? result.payload.title : lockedPageText[page]?.heading ?? "A little locked page";
   const area: AnniversaryArea = page.startsWith("sunil") ? "sunil" : "dimple";
   const parent: "/sunil" | "/dimple" = area === "sunil" ? "/sunil" : "/dimple";
   const animal = mascots[area];
@@ -69,7 +68,7 @@ function LockScreen({ page, result }: LockedPageProps) {
           <div className="content-eyebrow"><LockKeyhole size={15} /> Private page</div>
           <h2 className="lock-heading">{lockedPageText[page]?.heading}</h2>
           <p className="scene-lede">{lockedPageText[page]?.note}</p>
-          <AccessForm gate={page as GateId} title={formTitle} animal={animal} compact />
+          <AccessForm gate={page} title={formTitle} animal={animal} compact />
           <div className="section-links">
             <Button asChild variant="outline" className="scene-outline-button"><Link to={parent}>Back to {area === "sunil" ? "Sunil" : "Dimple"}</Link></Button>
           </div>
@@ -79,7 +78,6 @@ function LockScreen({ page, result }: LockedPageProps) {
   }
 
   if (!result.payload) return null;
-  setTitle(result.payload.title);
   return <LockedPageContent area={area} page={page} payload={result.payload} />;
 }
 
