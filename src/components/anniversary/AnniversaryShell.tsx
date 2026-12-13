@@ -76,6 +76,18 @@ export function AnniversaryShell({ area, title, eyebrow, children }: Anniversary
     oscillator.onended = () => void audio.close();
   }
 
+  function onPaletteChange(nextPalette: string) {
+    setPalette(nextPalette);
+    if (typeof document !== "undefined") {
+      const paletteKey = `anniversary-palette-${area}`;
+      try {
+        window.localStorage.setItem(paletteKey, nextPalette);
+      } catch {
+        // The visual palette remains usable when browser storage is unavailable.
+      }
+    }
+  }
+
   return (
     <main
       className="anniversary-shell"
@@ -103,7 +115,7 @@ export function AnniversaryShell({ area, title, eyebrow, children }: Anniversary
                   size="sm"
                   className="palette-choice"
                   aria-pressed={palette === choice.id}
-                  onClick={() => setPalette(choice.id)}
+                  onClick={() => onPaletteChange(choice.id)}
                 >
                   <span className="palette-dot" aria-hidden="true" />
                   {choice.label}
