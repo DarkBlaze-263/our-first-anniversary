@@ -1,10 +1,11 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { createFileRoute, useRouter, useServerFn } from "@tanstack/react-router";
+import { createFileRoute, useRouter } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { Heart, Sparkles } from "lucide-react";
 import { useState, type FormEvent } from "react";
 
 import { PetArt } from "@/components/anniversary/PetArt";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { MAIN_GATE_ROUTES, type MainGateId } from "@/lib/anniversary-data";
 import { unlockAnniversaryGate } from "@/lib/anniversary-gates.functions";
 
@@ -112,7 +113,7 @@ function Index() {
                 <form id={`door-form-${door.id}`} className="access-form door-access-form" onSubmit={submitDoor}>
                   <label className="access-label" htmlFor={`home-code-${door.id}`}>Enter your four-digit code</label>
                   <div className="access-entry">
-                    <input
+                    <Input
                       id={`home-code-${door.id}`}
                       className="access-input"
                       type="password"

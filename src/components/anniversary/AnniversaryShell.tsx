@@ -1,4 +1,4 @@
-import { useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, Volume2, VolumeX } from "lucide-react";
 
@@ -43,6 +43,15 @@ export function AnniversaryShell({ area, title, eyebrow, children }: Anniversary
   const [soundOn, setSoundOn] = useState(false);
   const [cursor, setCursor] = useState({ x: 0, y: 0, visible: false, bopping: false });
   const timeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(`anniversary-palette-${area}`);
+      if (saved && palettes.some((choice) => choice.id === saved)) setPalette(saved);
+    } catch {
+      // The selected palette works for this visit even when storage is unavailable.
+    }
+  }, [area, palettes]);
 
   function onPointerMove(event: PointerEvent<HTMLElement>) {
     if (event.pointerType === "touch") return;

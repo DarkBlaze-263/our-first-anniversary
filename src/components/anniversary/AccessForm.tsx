@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
-import { useRouter, useServerFn } from "@tanstack/react-start";
+import { useRouter } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { ArrowRight, KeyRound } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -42,7 +43,7 @@ export function AccessForm({ gate, title, animal, compact = false }: AccessFormP
 
       setPasscode("");
       if (result.next) {
-        const destination = MAIN_GATE_ROUTES[result.next as MainGateId];
+        const destination = MAIN_GATE_ROUTES[result.next];
         await router.navigate({ to: destination });
       } else {
         await router.invalidate();

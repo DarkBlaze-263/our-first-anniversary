@@ -1,7 +1,9 @@
 import { setResponseHeader, useSession } from "@tanstack/react-start/server";
 
 import {
+  getParentGate,
   isMainGateId,
+  isPageAvailable,
   type AnniversaryPageId,
   type AnniversaryPagePayload,
   type GateId,
@@ -26,12 +28,6 @@ function getSessionConfig() {
       path: "/",
     },
   };
-}
-
-function getParentGate(gate: AnniversaryPageId): MainGateId | null {
-  if (gate === "sunil-memories" || gate === "sunil-voice") return "sunil";
-  if (gate === "dimple-photos" || gate === "dimple-hamster") return "dimple";
-  return null;
 }
 
 function getPasscodeSecretName(gate: GateId): string {
@@ -158,8 +154,7 @@ export async function getGatePageOnServer(page: AnniversaryPageId) {
   const parent = getParentGate(page);
   const parentUnlocked = parent === null || unlocked.includes(parent);
   const released = page !== "sunil-voice" || isAnniversaryMoment(Date.now());
-  const gamePageOpen = page === "dimple-hamster" && parentUnlocked;
-  const allowed = parentUnlocked && released && (unlocked.includes(page) || gamePageOpen);
+  const allowed = isPageAvailable(page, unlocked, released);
 
   return {
     allowed,

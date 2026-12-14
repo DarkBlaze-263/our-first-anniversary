@@ -394,6 +394,357 @@
   height: 54px;
 }
 
+.door-select {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.door-select:focus-visible {
+  outline: 2px solid var(--scene-accent);
+  outline-offset: 4px;
+}
+
+.door-card-head > span:nth-child(2) {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.door-card-head strong {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.door-label {
+  color: color-mix(in oklab, var(--scene-ink) 66%, transparent);
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.door-lock {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  place-items: center;
+  margin-left: auto;
+  border: 1px solid var(--scene-line);
+  border-radius: 50%;
+  color: var(--scene-accent);
+}
+
+.door-description,
+.door-open-prompt {
+  display: block;
+}
+
+.door-open-prompt {
+  margin-top: 12px;
+  color: var(--scene-accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.door-access-form {
+  margin-top: 16px;
+  padding-top: 15px;
+  border-top: 1px solid var(--scene-line);
+}
+
+.door-access-form .access-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.home-date,
+.home-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.home-date {
+  color: var(--scene-accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.home-date svg {
+  width: 15px;
+  height: 15px;
+}
+
+.home-kicker {
+  margin-bottom: 12px;
+}
+
+.home-title span {
+  color: var(--scene-accent);
+}
+
+.door-card.is-selected {
+  border-color: var(--scene-accent);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--scene-accent) 15%, transparent);
+}
+
+.home-footer {
+  margin-top: 26px;
+  color: color-mix(in oklab, var(--scene-ink) 65%, transparent);
+  font-size: 12px;
+}
+
+.lock-heading {
+  margin: 13px 0 8px;
+  font-family: var(--font-display);
+  font-size: 27px;
+  font-weight: 600;
+}
+
+.content-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.letter-block {
+  max-width: 760px;
+  padding: 25px;
+  border: 1px solid var(--scene-line);
+  border-radius: 7px;
+  background: var(--scene-surface);
+}
+
+.letter-block p {
+  margin: 17px 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.5;
+}
+
+.letter-signoff {
+  color: var(--scene-accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.page-section {
+  display: grid;
+  gap: 15px;
+}
+
+.section-title-row {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.section-hint {
+  max-width: 360px;
+  margin: 0;
+  color: color-mix(in oklab, var(--scene-ink) 74%, transparent);
+  font-size: 13px;
+}
+
+.common-add-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  max-width: 620px;
+}
+
+.common-add-form input {
+  flex: 1 1 240px;
+  border-color: var(--scene-line);
+  background: var(--scene-surface);
+  color: var(--scene-ink);
+}
+
+.heart-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 13px;
+  margin: -7px 0 0;
+  color: color-mix(in oklab, var(--scene-ink) 77%, transparent);
+  font-size: 12px;
+}
+
+.heart-progress-track {
+  display: block;
+  width: 160px;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--scene-line);
+}
+
+.heart-progress-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--scene-accent);
+  transition: width 180ms ease;
+}
+
+.shared-note {
+  width: fit-content;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--scene-secondary) 24%, var(--scene-surface));
+  color: var(--scene-ink);
+  font-size: 13px;
+}
+
+.timeline-photo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: color-mix(in oklab, var(--scene-ink) 67%, transparent);
+  font-size: 11px;
+}
+
+.timeline-photo .pet-art {
+  width: 42px;
+  height: 42px;
+}
+
+.gallery-heart,
+.pet-best-friends {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--scene-accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.gallery-heart svg,
+.pet-best-friends svg {
+  width: 15px;
+  height: 15px;
+}
+
+.voice-note-list {
+  display: grid;
+  gap: 11px;
+  max-width: 760px;
+}
+
+.voice-note {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--scene-line);
+  border-radius: 7px;
+  background: var(--scene-surface);
+}
+
+.voice-note-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--scene-secondary) 25%, var(--scene-surface));
+  color: var(--scene-accent);
+}
+
+.voice-note h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+}
+
+.voice-note p {
+  margin: 5px 0 0;
+  color: color-mix(in oklab, var(--scene-ink) 70%, transparent);
+  font-size: 12px;
+}
+
+.voice-note-pending {
+  padding: 6px 9px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--scene-page) 70%, var(--scene-surface));
+  color: color-mix(in oklab, var(--scene-ink) 73%, transparent);
+  font-size: 11px;
+}
+
+.photo-frame,
+.memory-frame {
+  min-width: 0;
+}
+
+.photo-placeholder {
+  position: relative;
+}
+
+.photo-placeholder > span {
+  position: absolute;
+  bottom: 8px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--scene-surface) 86%, transparent);
+  font-size: 10px;
+}
+
+.hamster-skin-snow {
+  --pet-fur: oklch(0.94 0.02 95);
+  --pet-ear: oklch(0.87 0.06 15);
+  --pet-patch: oklch(0.98 0.012 90);
+}
+
+.hamster-skin-cocoa {
+  --pet-fur: oklch(0.49 0.09 43);
+  --pet-ear: oklch(0.62 0.1 24);
+  --pet-patch: oklch(0.82 0.055 83);
+}
+
+.skin-dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border: 1px solid color-mix(in oklab, var(--scene-ink) 20%, transparent);
+  border-radius: 50%;
+  background: var(--pet-fur);
+}
+
+.skin-dot-snow {
+  --pet-fur: oklch(0.94 0.02 95);
+}
+
+.skin-dot-cocoa {
+  --pet-fur: oklch(0.49 0.09 43);
+}
+
+.pet-game-sparkle {
+  color: var(--scene-secondary);
+}
+
+.pet-game.is-celebrating .hamster-home {
+  animation: habitat-sparkle 450ms ease-out;
+}
+
+@keyframes habitat-sparkle {
+  50% { box-shadow: inset 0 0 0 4px color-mix(in oklab, var(--scene-secondary) 38%, transparent); }
+}
+
 .door-card h2 {
   margin: 0;
   font-family: var(--font-display);
@@ -1124,6 +1475,10 @@
     font-size: 48px;
   }
 
+  .home-date {
+    font-size: 11px;
+  }
+
   .home-topline,
   .scene-topbar {
     align-items: flex-start;
@@ -1218,6 +1573,20 @@
 
   .door-card .access-entry .scene-primary-button {
     padding-inline: 11px;
+  }
+
+  .section-title-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .voice-note {
+    grid-template-columns: 38px minmax(0, 1fr);
+  }
+
+  .voice-note-pending {
+    grid-column: 2;
+    justify-self: start;
   }
 }
 

@@ -1,3 +1,4 @@
+import { useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Heart, LockKeyhole, Sparkles } from "lucide-react";
 
@@ -6,7 +7,8 @@ import { AnniversaryShell, type AnniversaryArea } from "@/components/anniversary
 import { Countdown } from "@/components/anniversary/Countdown";
 import { PetArt, type PetKind } from "@/components/anniversary/PetArt";
 import { Button } from "@/components/ui/button";
-import { isMainGateId, type AnniversaryPageId, type AnniversaryPagePayload, type GateId, type GatePageResult } from "@/lib/anniversary-data";
+import { Input } from "@/components/ui/input";
+import { type AnniversaryPageId, type AnniversaryPagePayload, type GatePageResult } from "@/lib/anniversary-data";
 
 const mascots: Record<AnniversaryArea, PetKind> = {
   sunil: "guinea-pig",
@@ -21,7 +23,7 @@ const lockedPageText: Record<string, { heading: string; note: string }> = {
 };
 
 type LockedPageProps = {
-  page: Exclude<AnniversaryPageId, "sunil" | "dimple" | "us">;
+  page: "sunil-memories" | "sunil-voice" | "dimple-photos";
   result: GatePageResult;
 };
 
@@ -81,7 +83,7 @@ function LockScreen({ page, result }: LockedPageProps) {
   return <LockedPageContent area={area} page={page} payload={result.payload} />;
 }
 
-function LockedPageContent({ area, page, payload }: { area: AnniversaryArea; page: GateId; payload: AnniversaryPagePayload }) {
+function LockedPageContent({ area, page, payload }: { area: AnniversaryArea; page: LockedPageProps["page"]; payload: AnniversaryPagePayload }) {
   if (page === "sunil-voice") {
     return (
       <AnniversaryShell area={area} title={payload.title} eyebrow={payload.eyebrow}>
@@ -187,8 +189,18 @@ function DimpleHome({ payload }: { payload: AnniversaryPagePayload }) {
 function CoupleHome({ payload }: { payload: AnniversaryPagePayload }) {
   const [sunilBeats, setSunilBeats] = useState(0);
   const [dimpleBeats, setDimpleBeats] = useState(0);
+  const [sharedThings, setSharedThings] = useState(payload.captions);
+  const [newThing, setNewThing] = useState("");
   const filled = Math.min(100, (sunilBeats + dimpleBeats) * 13);
   const full = filled >= 100;
+
+  function addSharedThing(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const text = newThing.trim();
+    if (!text || sharedThings.length >= 8) return;
+    setSharedThings((items) => [...items, text]);
+    setNewThing("");
+  }
 
   return (
     <AnniversaryShell area="us" title={payload.title} eyebrow={payload.eyebrow}>
@@ -211,7 +223,11 @@ function CoupleHome({ payload }: { payload: AnniversaryPagePayload }) {
         {full ? <div className="shared-note">Two little beats, one very full heart.</div> : null}
         <section className="page-section">
           <div className="section-title-row"><div><p className="content-eyebrow">Your shared little world</p><h2 className="section-title">Things in common</h2></div><p className="section-hint">{payload.note}</p></div>
-          <div className="common-list">{payload.captions.map((item, index) => <div className="common-note" key={`${item}-${index}`}>{item}</div>)}</div>
+          <div className="common-list">{sharedThings.map((item, index) => <div className="common-note" key={`${item}-${index}`}>{item}</div>)}</div>
+          <form className="common-add-form" onSubmit={addSharedThing}>
+            <Input aria-label="Add a shared favorite" maxLength={70} value={newThing} onChange={(event) => setNewThing(event.currentTarget.value)} placeholder="Add a shared favorite…" />
+            <Button className="scene-primary-button" type="submit" disabled={!newThing.trim() || sharedThings.length >= 8}>Add to our list</Button>
+          </form>
         </section>
         <div className="section-links">
           <Button asChild className="scene-primary-button"><Link to="/us/timeline">Open your roadmap <ArrowRight aria-hidden="true" /></Link></Button>
@@ -238,9 +254,4 @@ export function PhotoGallery({ captions, animal, kind }: { captions: string[]; a
 
 export function AlbumPage({ page, result }: { page: "sunil-memories" | "sunil-voice" | "dimple-photos"; result: GatePageResult }) {
   return <LockScreen page={page} result={result} />;
-}
-
-export function BasicLockedPage({ page, result }: { page: AnniversaryPageId; result: GatePageResult }) {
-  if (isMainGateId(page)) return <MainAreaPage gate={page} result={result} />;
-  return <AlbumPage page={page} result={result} />;
 }

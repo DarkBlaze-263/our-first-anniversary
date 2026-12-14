@@ -46,10 +46,28 @@ export function isGateId(value: unknown): value is GateId {
   );
 }
 
-export function isMainGateId(value: GateId): value is MainGateId {
+export function isMainGateId(value: AnniversaryPageId): value is MainGateId {
   return value === "sunil" || value === "dimple" || value === "us";
 }
 
 export function isAnniversaryPageId(value: unknown): value is AnniversaryPageId {
   return isGateId(value) || value === "dimple-hamster";
+}
+
+export function getParentGate(page: AnniversaryPageId): MainGateId | null {
+  if (page === "sunil-memories" || page === "sunil-voice") return "sunil";
+  if (page === "dimple-photos" || page === "dimple-hamster") return "dimple";
+  return null;
+}
+
+export function isPageAvailable(
+  page: AnniversaryPageId,
+  unlocked: readonly GateId[],
+  released: boolean,
+): boolean {
+  const parent = getParentGate(page);
+  const parentUnlocked = parent === null || unlocked.includes(parent);
+  const gamePageOpen = page === "dimple-hamster" && parentUnlocked;
+  const pageUnlocked = isGateId(page) && unlocked.includes(page);
+  return parentUnlocked && released && (pageUnlocked || gamePageOpen);
 }
